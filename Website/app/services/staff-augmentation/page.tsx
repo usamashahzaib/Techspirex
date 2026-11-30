@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ServiceDetail } from "@/components/marketing/service-detail";
 import { staffAugmentation } from "@/content/services";
 
-const title = "Hire dedicated developers and software teams";
+const title = "IT staff augmentation and dedicated developers";
 // The page body opens with a longer answer. Search snippets cut near 155
 // characters, so the meta description is its own shorter sentence.
 const description =
