@@ -43,6 +43,14 @@ export const staffAugmentation: ServiceContent = {
       answer: "With staff augmentation you direct the work and pay for capacity. With project outsourcing the provider owns scope, delivery and the deadline. Augmentation suits teams that already have a product owner and a release process. Outsourcing suits a defined deliverable you want handed over finished. Techspirex runs web and mobile builds as projects and this service as capacity.",
     },
     {
+      question: "How much does a dedicated developer cost?",
+      answer: "Developers, QA engineers and designers are $25 to $35 an hour. Senior developers and DevOps engineers are $35 to $49 an hour. Technical leads start at $45 an hour. A full-time month is 160 hours, so one mid-level developer costs $4,000 to $5,600 a month. The rate is fixed in the role definition before work starts.",
+    },
+    {
+      question: "How do you vet developers before they join our team?",
+      answer: "Every candidate goes through five checks. We review their CV and past work, run a technical interview with a senior engineer, set a practical coding task in the stack you use, assess spoken and written English, and check references from a previous employer or client. You can interview the shortlisted person yourself before they start.",
+    },
+    {
       question: "Can we hire one person rather than a full team?",
       answer: "Yes. Staff augmentation can start with one named specialist and expand only when the work requires more capacity.",
     },
