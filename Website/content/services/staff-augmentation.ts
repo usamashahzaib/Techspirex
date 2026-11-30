@@ -35,6 +35,14 @@ export const staffAugmentation: ServiceContent = {
   tools: ["Frontend engineering", "Backend engineering", "Product design", "QA", "DevOps", "Technical leadership"],
   faqs: [
     {
+      question: "What is IT staff augmentation?",
+      answer: "IT staff augmentation means adding outside developers, designers, QA or DevOps engineers to your own team for a set period. You keep the backlog, the priorities and code review. The provider finds the person, agrees their monthly capacity and replaces them if the skill you need changes. Techspirex specialists work from Lahore.",
+    },
+    {
+      question: "How is staff augmentation different from project outsourcing?",
+      answer: "With staff augmentation you direct the work and pay for capacity. With project outsourcing the provider owns scope, delivery and the deadline. Augmentation suits teams that already have a product owner and a release process. Outsourcing suits a defined deliverable you want handed over finished. Techspirex runs web and mobile builds as projects and this service as capacity.",
+    },
+    {
       question: "Can we hire one person rather than a full team?",
       answer: "Yes. Staff augmentation can start with one named specialist and expand only when the work requires more capacity.",
     },
