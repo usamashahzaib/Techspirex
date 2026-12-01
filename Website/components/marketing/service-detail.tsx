@@ -4,7 +4,9 @@ import { BrandNodeField } from "@/components/marketing/brand-backdrops";
 import { Section } from "@/components/ui/section";
 import { DetailList } from "@/components/ui/detail-list";
 import type { ServiceContent } from "@/content/services/types";
-import { routes } from "@/lib/routes";
+import { routes, bookCall } from "@/lib/routes";
+import { Pricing } from "@/components/marketing/pricing";
+import { PillCta } from "@/components/ui/pill-cta";
 import { serviceSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/json-ld";
 
@@ -113,6 +115,8 @@ export function ServiceDetail({ service }: { service: ServiceContent }) {
         )}
       </Section>
 
+      <Pricing />
+
       <Section tone="card">
         <SectionHeading>Frequently asked</SectionHeading>
         <DetailList
@@ -129,12 +133,17 @@ export function ServiceDetail({ service }: { service: ServiceContent }) {
         innerClassName="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between"
       >
         <SectionHeading>Ready to talk about {service.name.toLowerCase()}?</SectionHeading>
-        <Link
-          href={`${routes.contact}?path=brief`}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center bg-background px-6 py-3.5 text-sm font-bold text-foreground transition-transform hover:-translate-y-1"
-        >
-          Request a project review
-        </Link>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <PillCta href={bookCall.href} external={bookCall.external} tone="cream">
+            Book a discovery call
+          </PillCta>
+          <Link
+            href={`${routes.contact}?path=brief`}
+            className="inline-flex min-h-12 shrink-0 items-center justify-center bg-background px-6 py-3.5 text-sm font-bold text-foreground transition-transform hover:-translate-y-1"
+          >
+            Request a project review
+          </Link>
+        </div>
       </Section>
     </>
   );

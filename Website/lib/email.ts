@@ -74,6 +74,64 @@ export async function sendContactNotification(input: {
   if (sent.error) throw new Error(sent.error.message || "Failed to send contact notification");
 }
 
+/*
+  Acknowledgement to the person who sent the brief, so they know it arrived and
+  who will reply. It deliberately echoes nothing they typed except the project
+  type (a fixed enum): repeating the name or goal back would let anyone use the
+  form to send our domain's mail with their own text in it to any address.
+*/
+export async function sendContactConfirmation(input: { email: string; projectType: string }) {
+  const resend = getClient();
+  const sent = await resend.emails.send({
+    from: "Techspirex <notifications@techspirex.com>",
+    to: input.email,
+    replyTo: env.CONTACT_NOTIFICATION_EMAIL ?? "info@techspirex.com",
+    subject: "We received your project brief",
+    text: [
+      "Hi,",
+      "",
+      `Thanks for sending us your brief (${input.projectType}). It has reached our team.`,
+      "",
+      "One of our engineers will read it and reply within one business day, usually with a few questions and some times for a short call.",
+      "",
+      "If anything is urgent or you want to add detail, reply to this email.",
+      "",
+      "Techspirex",
+      SITE_URL,
+      "",
+      "You are getting this because this address was entered in the contact form on our website. If that was not you, ignore this email.",
+    ].join("\n"),
+  });
+
+  if (sent.error) throw new Error(sent.error.message || "Failed to send contact confirmation");
+}
+
+/*
+  Optional second copy of every lead, sent to LEAD_WEBHOOK_URL (a Google Sheets
+  Apps Script, Zapier, Make, or similar). The notification email is otherwise
+  the only record, and an email that lands in spam is a lead nobody sees.
+  Best effort with a short timeout: the visitor's submission never waits on or
+  fails because of this.
+*/
+export async function sendLeadBackup(input: {
+  projectType: string;
+  name: string;
+  email: string;
+  company?: string;
+  goal: string;
+  budget?: string;
+  timeline?: string;
+}) {
+  if (!env.LEAD_WEBHOOK_URL) return;
+  const response = await fetch(env.LEAD_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ...input, receivedAt: new Date().toISOString(), source: SITE_URL }),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error(`Lead webhook returned ${response.status}`);
+}
+
 /** Resend has no typed "already exists" code, so match its message text. */
 function isAlreadyExistsError(error: { name?: string; message?: string }): boolean {
   return (error.message || "").toLowerCase().includes("already");

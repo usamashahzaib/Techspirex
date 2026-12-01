@@ -38,6 +38,29 @@ function readServerChoice(): Choice | null {
 }
 
 /*
+  Whether to prompt unasked. GA's own regional default (google-analytics.tsx)
+  is what actually keeps analytics off in the UK/EEA/CH, using IP geolocation.
+  This timezone check only decides who sees the banner without opening it, so
+  a miss in either direction is harmless: a European on a non-European clock
+  stays opted out until they choose, and anyone else just sees a prompt.
+*/
+function subscribeNoop() {
+  return () => {};
+}
+
+function readNeedsPrompt(): boolean {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone.startsWith("Europe/");
+  } catch {
+    return true;
+  }
+}
+
+function readServerNeedsPrompt(): boolean {
+  return false;
+}
+
+/*
   Consent banner for GA (Consent Mode v2). GA defaults to denied (see
   google-analytics.tsx); this replays a stored choice on load and lets the
   visitor grant/deny. Withdrawal is possible any time via the footer
@@ -64,7 +87,8 @@ export function ConsentBanner() {
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, reopen);
   }, []);
 
-  const visible = gaConfigured && !dismissed && (manuallyOpened || storedChoice === null);
+  const needsPrompt = useSyncExternalStore(subscribeNoop, readNeedsPrompt, readServerNeedsPrompt);
+  const visible = gaConfigured && !dismissed && (manuallyOpened || (needsPrompt && storedChoice === null));
 
   if (!visible) return null;
 
@@ -83,8 +107,9 @@ export function ConsentBanner() {
     >
       <p className="text-sm font-medium text-foreground">We value your privacy</p>
       <p className="mt-1.5 text-sm text-muted-foreground">
-        We use analytics cookies only if you allow it, to understand how the site is used. No
-        cookies are set until you choose. See our{" "}
+        We use analytics cookies to understand how the site is used. In the UK and EU they are
+        set only if you allow it. You can change this any time from Cookie preferences in the
+        footer. See our{" "}
         <a href="/privacy" className="underline hover:text-foreground">
           privacy policy
         </a>

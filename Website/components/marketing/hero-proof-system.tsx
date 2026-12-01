@@ -4,9 +4,9 @@ import { clients, clientSectors } from "@/content/clients";
 import { routes } from "@/lib/routes";
 
 const stages = [
-  { number: "01", label: "Scope", value: "Constraint mapped", icon: Pulse },
-  { number: "02", label: "Design", value: "Flow reviewable", icon: Cube },
-  { number: "03", label: "Build", value: "Release visible", icon: Code },
+  { number: "01", label: "Scope", value: "Written plan and price", icon: Pulse },
+  { number: "02", label: "Build", value: "Working build every 2 weeks", icon: Cube },
+  { number: "03", label: "Handoff", value: "Code and accounts are yours", icon: Code },
 ] as const;
 
 export function HeroProofSystem() {
@@ -18,7 +18,7 @@ export function HeroProofSystem() {
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <div className="flex items-center gap-2.5">
               <span className="signal-pulse size-2 rounded-full bg-brand-cyan" aria-hidden="true" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-cyan-pale">How the work stays visible</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-cyan-pale">How a project runs</span>
             </div>
             <span className="font-mono text-[9px] uppercase tracking-[0.17em] text-brand-lilac">Brief to handoff</span>
           </div>

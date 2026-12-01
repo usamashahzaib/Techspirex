@@ -29,7 +29,7 @@ export function Proof() {
       <div className="grid-veil opacity-15" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1400px] gap-14 px-4 py-24 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24 lg:px-8 lg:py-36">
         <div className="reveal-scroll lg:sticky lg:top-32 lg:self-start">
-          <Eyebrow tone="cyan" weight="medium">The evidence packet</Eyebrow>
+          <Eyebrow tone="cyan" weight="medium">How we work</Eyebrow>
           <h2 className="mt-5 max-w-[11ch] font-heading text-4xl font-extrabold leading-[0.94] tracking-[-0.055em] sm:text-6xl">
             Every promise leaves an artifact.
           </h2>
@@ -56,7 +56,7 @@ export function Proof() {
           <li className="grid gap-5 bg-brand-cyan px-5 py-7 text-brand-ink sm:grid-cols-[3rem_0.72fr_1.28fr] sm:px-7 sm:py-8">
             <span className="font-mono text-xs font-bold">04</span>
             <h3 className="font-heading text-2xl font-black tracking-[-0.04em]">Right-sized team</h3>
-            <p className="max-w-xl text-base font-semibold leading-relaxed">One specialist, a stable pod, or a complete product team. The structure follows the constraint.</p>
+            <p className="max-w-xl text-base font-semibold leading-relaxed">One specialist, a stable pod, or a complete product team. The team is sized to the job.</p>
           </li>
         </ol>
       </div>

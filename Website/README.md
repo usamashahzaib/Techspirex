@@ -32,7 +32,8 @@ the full list of variable **names**; never commit or share their values.
 `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_SITE_URL`,
 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`,
 `INDEXNOW_KEY`, `TRUST_PROXY_HEADERS`, `UPSTASH_REDIS_REST_URL`,
-`UPSTASH_REDIS_REST_TOKEN`.
+`UPSTASH_REDIS_REST_TOKEN`, `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_BOOKING_URL`,
+`NEXT_PUBLIC_WHATSAPP_NUMBER`.
 
 ## Testing and validation
 
@@ -43,7 +44,7 @@ Playwright needs its browser binaries installed once per machine before
 npx playwright install chromium
 ```
 
-Full validation, in pre-release order. CI (`.github/workflows/ci.yml`) runs everything except the Playwright suite:
+Full validation, in pre-release order. CI (`../.github/workflows/ci.yml`, at the repository root) runs everything except the Playwright suite:
 
 ```bash
 npm run lint          # ESLint + copy-rule check
@@ -66,4 +67,4 @@ also does this automatically via its own `webServer`.
 
 ## License
 
-Proprietary. All rights reserved. See `LICENSE`.
+Proprietary. All rights reserved. See `../LICENSE` at the repository root.

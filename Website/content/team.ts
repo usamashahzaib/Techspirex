@@ -18,7 +18,10 @@ export type TeamMember = {
   role: string;
   expertise: string;
   tier: TeamTier;
+  /** Square headshot in public/team/, e.g. "/team/azeem-ahmad.jpg". Real photos only. */
   photoUrl?: string;
+  /** Public LinkedIn profile. Buyers check these before they reply. */
+  linkedinUrl?: string;
 };
 
 export const team: TeamMember[] = [
@@ -34,6 +37,20 @@ export const team: TeamMember[] = [
     role: "Engineering Lead",
     expertise:
       "Owns implementation and review across web and product builds. Type-safe architecture, testing discipline, and shipping without surprises.",
+    tier: "engineering",
+  },
+  {
+    name: "Tayyab Ahmad",
+    role: "Software Engineer",
+    expertise:
+      "Web platform security, caching, and routing. Wrote our insights on CSP and static rendering, rate limiting, and redirects.",
+    tier: "engineering",
+  },
+  {
+    name: "Moeez Ahmad",
+    role: "Software Engineer",
+    expertise:
+      "Forms, validation, and abuse protection. Wrote our insights on honeypot traps and safe newsletter opt-in.",
     tier: "engineering",
   },
   {

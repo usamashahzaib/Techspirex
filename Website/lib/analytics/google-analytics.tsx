@@ -2,11 +2,14 @@ import Script from "next/script";
 
 /*
   Loads GA4 only when NEXT_PUBLIC_GA4_ID is configured - no-op otherwise, never
-  a silent fake integration. Analytics is gated behind Google Consent Mode v2:
-  storage is DENIED by default (globally, and explicitly for GB/EU regions), so
-  no analytics cookies are set until the visitor accepts via the consent banner
-  (see components/consent/consent-banner.tsx). This is what keeps GA compliant
-  with GDPR/PECR for the UK/EU markets the studio targets (docs/DEEP-AUDIT C-2).
+  a silent fake integration. Analytics is gated behind Google Consent Mode v2.
+  In the UK, EEA and Switzerland, analytics storage is DENIED by default and no
+  analytics cookies are set until the visitor accepts via the consent banner
+  (see components/consent/consent-banner.tsx), which keeps GA compliant with
+  GDPR/PECR there (docs/DEEP-AUDIT C-2). Google resolves the region from the
+  visitor's IP. Everywhere else analytics runs by default, because denying it
+  worldwide left the site blind to most visitors; ad storage stays denied
+  everywhere. Any visitor can opt out from the footer "Cookie preferences".
 */
 export function GoogleAnalytics() {
   const gaId = process.env.NEXT_PUBLIC_GA4_ID;
@@ -23,11 +26,11 @@ export function GoogleAnalytics() {
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied',
-            analytics_storage: 'denied',
+            analytics_storage: 'granted',
             wait_for_update: 500,
           });
           gtag('consent', 'default', {
-            region: ['GB', 'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO'],
+            region: ['GB', 'CH','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO'],
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied',

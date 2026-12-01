@@ -20,10 +20,10 @@ export function organizationSchema() {
     image: `${SITE_URL}/logo-mark.svg`,
     email: "info@techspirex.com",
     description:
-      "Techspirex is a software development company providing product design, web, mobile app, and SaaS development, AI automation, cloud, QA, ecommerce, growth engineering, and dedicated technical teams worldwide.",
+      "Techspirex is a software team in Lahore, Pakistan that builds MVPs, web apps, and mobile apps for startups in the US, UK, and EU, with design, AI automation, cloud, QA, ecommerce, and dedicated developers.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Park View Society",
+      streetAddress: "126 Park View City",
       addressLocality: "Lahore",
       addressRegion: "Punjab",
       addressCountry: "PK",
@@ -53,7 +53,7 @@ export function localBusinessSchema() {
     parentOrganization: { "@id": ORG_ID },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Park View Society",
+      streetAddress: "126 Park View City",
       addressLocality: "Lahore",
       addressRegion: "Punjab",
       addressCountry: "PK",

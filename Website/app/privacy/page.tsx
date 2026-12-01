@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <section>
       <div className="prose prose-neutral mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 dark:prose-invert prose-headings:font-heading">
         <h1>Privacy policy</h1>
-        <p className="text-muted-foreground">Last updated 4 November 2026.</p>
+        <p className="text-muted-foreground">Last updated 1 December 2026.</p>
 
         <h2>What we collect</h2>
         <p>
@@ -27,8 +27,9 @@ export default function PrivacyPage() {
 
         <h2>How we use it</h2>
         <p>
-          Contact form submissions are sent to our team by email and used only to evaluate and respond
-          to your inquiry. Newsletter signups are used only to send the updates you signed up for. We
+          Contact form submissions are sent to our team by email, and a copy may be kept in our
+          internal lead tracker. We send you one email confirming that your brief arrived. Your
+          details are used only to evaluate and respond to your inquiry. Newsletter signups are used only to send the updates you signed up for. We
           do not sell your information to third parties.
         </p>
 
@@ -36,9 +37,12 @@ export default function PrivacyPage() {
         <p>
           We use Google Analytics 4 to understand how visitors use this site in aggregate. This
           collects standard analytics data (pages viewed, general location, device type) and does not
-          include the content of anything you submit through our forms. Analytics storage is denied by
-          default: Google&apos;s tag loads and sends a cookieless request before you make a choice,
-          and analytics cookies are set only if you accept them.
+          include the content of anything you submit through our forms. If you are in the UK, the
+          EEA, or Switzerland, analytics storage is denied by default: Google&apos;s tag loads and
+          sends a cookieless request before you make a choice, and analytics cookies are set only if
+          you accept them. Elsewhere, analytics cookies are set by default. Wherever you are, you can
+          turn analytics off at any time from Cookie preferences in the footer. We do not use
+          advertising cookies.
         </p>
 
         <h2>Third-party services</h2>

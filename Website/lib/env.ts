@@ -40,6 +40,8 @@ const envSchema = z.object({
   */
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+  // Optional backup copy of each contact-form lead (see sendLeadBackup in lib/email.ts).
+  LEAD_WEBHOOK_URL: z.string().url().startsWith("https://").optional(),
 });
 
 /*
@@ -66,6 +68,7 @@ const rawEnv = {
   TRUST_PROXY_HEADERS: process.env.TRUST_PROXY_HEADERS,
   UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
   UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+  LEAD_WEBHOOK_URL: process.env.LEAD_WEBHOOK_URL,
 };
 
 const normalizedEnv = Object.fromEntries(
@@ -127,6 +130,7 @@ export const integrationsConfigured = {
   spamProtection: Boolean(env.TURNSTILE_SECRET_KEY && env.NEXT_PUBLIC_TURNSTILE_SITE_KEY),
   analytics: Boolean(env.NEXT_PUBLIC_GA4_ID),
   sharedRateLimit: Boolean(env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN),
+  leadBackup: Boolean(env.LEAD_WEBHOOK_URL),
 };
 
 /** Canonical site origin, used for absolute links in emails and metadata. */

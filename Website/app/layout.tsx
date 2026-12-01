@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ConsentBanner } from "@/components/consent/consent-banner";
 import { organizationSchema, localBusinessSchema, websiteSchema } from "@/lib/seo/schema";
 import { GoogleAnalytics } from "@/lib/analytics/google-analytics";
+import { ClickTracker } from "@/lib/analytics/click-tracker";
 import { env, SITE_URL } from "@/lib/env";
 import { JsonLd } from "@/components/seo/json-ld";
 
@@ -26,12 +27,15 @@ export const metadata: Metadata = {
   */
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Techspirex | Software development company in Pakistan",
+    default: "Techspirex | MVP and app development for startups, from Pakistan",
     template: "%s | Techspirex",
   },
   description:
-    "Techspirex is a software development company in Lahore serving clients worldwide with web, mobile app, SaaS, AI, cloud, QA, ecommerce, and dedicated teams.",
+    "MVPs, web apps, and mobile apps for startups in the US, UK, and EU, built by a software team in Lahore, Pakistan. 70+ clients since 2024. MVPs from $10k.",
   keywords: [
+    "MVP development company",
+    "startup app development",
+    "hire developers in Pakistan",
     "web development agency",
     "product engineering studio",
     "mobile app development company",
@@ -49,15 +53,15 @@ export const metadata: Metadata = {
     siteName: "Techspirex",
     locale: "en_US",
     url: SITE_URL,
-    title: "Techspirex | Software development company in Pakistan",
+    title: "Techspirex | MVP and app development for startups, from Pakistan",
     description:
-      "Product design, software engineering, AI, cloud, QA, ecommerce, and dedicated talent from one accountable team.",
+      "MVPs, web apps, and mobile apps for startups, built by a software team in Lahore. MVPs from $10k, developers from $15/hr.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Techspirex | Software development company in Pakistan",
+    title: "Techspirex | MVP and app development for startups, from Pakistan",
     description:
-      "Product design, software engineering, AI, cloud, QA, ecommerce, and dedicated talent.",
+      "MVPs, web apps, and mobile apps for startups. MVPs from $10k.",
   },
   // Search-engine ownership verification. Each tag is emitted only when its env
   // var is set, so no empty <meta> ships before the codes exist. Add the codes
@@ -104,6 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <ConsentBanner />
         <GoogleAnalytics />
+        <ClickTracker />
       </body>
     </html>
   );

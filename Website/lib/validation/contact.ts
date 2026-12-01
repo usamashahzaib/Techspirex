@@ -29,7 +29,7 @@ export const contactSchema = z.object({
     message: "Select the type of project.",
   }),
   name: noControlChars("Name").pipe(z.string().trim().min(2, "Enter your name.").max(120)),
-  email: z.string().trim().email("Enter a valid work email."),
+  email: z.string().trim().email("Enter a valid email address."),
   // Body-only fields deliberately keep their newlines - `goal` is a textarea.
   company: z.string().trim().max(160).optional().or(z.literal("")),
   goal: z.string().trim().min(20, "Give us at least a sentence or two on the goal.").max(4000),

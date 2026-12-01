@@ -7,6 +7,7 @@ import {
   footerLegalItems,
   verifiedSocialLinks,
   siteContact,
+  whatsApp,
 } from "@/lib/routes";
 import { NewsletterForm } from "@/features/newsletter/newsletter-form";
 import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
@@ -21,8 +22,8 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-10 border-b border-white/12 pb-14 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-cyan">The next useful move</p>
-            <h2 className="mt-5 max-w-[12ch] text-4xl font-black leading-[0.94] tracking-[-0.055em] sm:text-6xl">Bring us the constraint. We&apos;ll map the build.</h2>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-cyan">Start a project</p>
+            <h2 className="mt-5 max-w-[12ch] text-4xl font-black leading-[0.94] tracking-[-0.055em] sm:text-6xl">Have a product to build? Let&apos;s scope it.</h2>
           </div>
           <PillCta href={`${routes.contact}?path=brief`} tone="cyan" className="lg:justify-self-end">Send the brief</PillCta>
         </div>
@@ -59,6 +60,11 @@ export function SiteFooter() {
         <div className="flex flex-col gap-5 border-t border-white/12 pt-8 text-xs text-brand-lilac sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <a href={`mailto:${siteContact.email}`} className="inline-flex min-h-11 items-center hover:text-brand-cream">{siteContact.email}</a>
+            {whatsApp && (
+              <a href={whatsApp.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-brand-cream">
+                WhatsApp {whatsApp.display}
+              </a>
+            )}
             <span>{siteContact.address}</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4">

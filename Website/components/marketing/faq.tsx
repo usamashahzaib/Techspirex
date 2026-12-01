@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { TEAM_CLIENT_COUNT_LABEL } from "@/content/clients";
+import { CLIENT_COUNT_LABEL } from "@/content/clients";
+import { PRICING } from "@/content/pricing";
 import { routes } from "@/lib/routes";
 import { faqSchema } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -8,22 +9,22 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 const faqs = [
   {
     question: "What kinds of products has your team worked on?",
-    answer: `Mobile apps, marketplaces, SaaS platforms, and AI products across healthcare and wellness, commerce, workplace and learning, mobility and logistics, and fintech. Our team has worked with ${TEAM_CLIENT_COUNT_LABEL} clients. The work page lists products by sector.`,
+    answer: `Mobile apps, marketplaces, SaaS platforms, and AI products across healthcare and wellness, commerce, workplace and learning, mobility and logistics, and fintech. Techspirex has worked with ${CLIENT_COUNT_LABEL} clients since 2024. The work page lists products by sector.`,
   },
   {
     question: "How can I judge the quality before hiring you?",
     answer:
-      "See the products our team has worked on, grouped by sector on the work page, and test the working demos on this site. For your project, we first turn the brief into a concrete scope with risks, dependencies, and a delivery sequence. During delivery, you review working software against agreed acceptance criteria instead of relying on progress claims.",
+      "Look at the products on our work page, several of which are live and linked, and read the byQalam case study. Then ask us for a call with the engineer who would lead your project. For your project, we first turn the brief into a concrete scope with risks, dependencies, and a delivery sequence. During delivery, you review working software against agreed acceptance criteria instead of relying on progress claims.",
   },
   {
     question: "Where is Techspirex based, and who will I actually work with?",
     answer:
-      "Techspirex works with founders and teams worldwide and is headquartered in Park View Society, Lahore, Pakistan. The people responsible for scoping, design, and engineering join the relevant project conversations directly; the delivery structure is documented before work starts.",
+      "Techspirex works with founders and teams worldwide and is headquartered in Park View City, Lahore, Pakistan. The people responsible for scoping, design, and engineering join the relevant project conversations directly; the delivery structure is documented before work starts.",
   },
   {
     question: "How much does a project cost, and how do you price?",
     answer:
-      "Cost depends on scope, integration risk, delivery pace, and the team needed. We provide a written scope and commercial model before commitment so you can see what is included, what is not, and which assumptions affect the estimate.",
+      `MVPs start from ${PRICING.mvpFrom}. Dedicated developers, designers, and QA cost ${PRICING.hourlyRange} depending on role and seniority. The final price depends on scope, integrations, and pace, so every project gets a written scope and price before anything is signed.`,
   },
   {
     question: "Can you guarantee revenue or business growth?",

@@ -26,7 +26,7 @@ Nothing in the "Remove" or "Needs evidence" rows may appear on the rebuilt site 
 | Team: Musfira Shehroz - UI/UX & Motion Design | Homepage, /about | Supplied but unverified | Same as above. |
 | Contact: info@techspirex.com | /contact-us/ | Supplied but unverified | Confirm this is the live, monitored inbox to use for the rebuilt site. |
 | Contact: +44 7708 626539 / +92 371 4156567 | /contact-us/ | Supplied but unverified | Confirm both numbers are current and desired for public display. |
-| Address: Park View Society, Lahore, Pakistan | /contact-us/ | Supplied but unverified | Confirm exact address and whether a full street address should be public or a city-level location is preferred. |
+| Address: 126 Park View City, Lahore, Pakistan | /contact | Owner-confirmed 2026-12-01 | Matches the Google Business Profile. |
 | LinkedIn: linkedin.com/company/techspirex/ | /contact-us/ | Supplied but unverified | Confirm active and correctly branded. |
 | Facebook: facebook.com/techspirex | /contact-us/ | Supplied but unverified | Confirm active. |
 | Twitter/X presence | /contact-us/ | Remove | Link is incomplete/broken on current site; do not publish a placeholder social link - omit until a real, working URL is supplied. |
@@ -41,3 +41,12 @@ Nothing in the "Remove" or "Needs evidence" rows may appear on the rebuilt site 
 4. Confirmed, current tech stack actually used in delivery today.
 5. Confirmed contact details (email, phone numbers, address precision, social links).
 6. Team member consent, real bios, and whether more/fewer than four people should be listed.
+
+## Owner decisions, 1 December 2026
+
+| Claim | Where it appears | Status | Source of truth |
+| --- | --- | --- | --- |
+| 70+ Techspirex clients since 2024 | Hero, work, about, FAQ, metadata, llms.txt | Owner-confirmed as Techspirex's own clients | `CLIENT_COUNT_LABEL` in `content/clients.ts` |
+| MVPs from $10k; developers $15-35/hr | Hero, pricing section, FAQ, services, metadata, llms.txt, insights | Owner-confirmed | `content/pricing.ts` |
+| Tayyab Ahmad and Moeez Ahmad, Software Engineers | About page | Owner-confirmed as team members; ask each to approve their description | `content/team.ts` |
+| Three buyer insights credited to Azeem Ahmad | /insights | Drafted for him; he must review before deploy | `content/insights/*.mdx` |

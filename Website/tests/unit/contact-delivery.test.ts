@@ -50,6 +50,30 @@ describe("submitContactForm: delivery failure", () => {
     expect(result.status).toBe("error");
   });
 
+  it("sends the visitor a confirmation that echoes none of their own text", async () => {
+    emailsSend.mockResolvedValue({ data: { id: "1" }, error: null });
+    await submitContactForm({ status: "idle" }, validForm());
+    expect(emailsSend).toHaveBeenCalledTimes(2);
+    const confirmation = emailsSend.mock.calls[1][0];
+    expect(confirmation.to).toBe("ada@example.com");
+    expect(confirmation.replyTo).toBe("leads@techspirex.com");
+    expect(confirmation.text).not.toContain("Ada");
+    expect(confirmation.text).not.toContain("customer portal");
+  });
+
+  it("still reports success when only the confirmation email fails", async () => {
+    emailsSend
+      .mockResolvedValueOnce({ data: { id: "1" }, error: null })
+      .mockResolvedValueOnce({ data: null, error: { name: "validation_error", message: "bad recipient" } });
+    await expect(submitContactForm({ status: "idle" }, validForm())).resolves.toEqual({ status: "success" });
+  });
+
+  it("does not send a confirmation when the notification failed", async () => {
+    emailsSend.mockResolvedValue({ data: null, error: { name: "application_error", message: "down" } });
+    await submitContactForm({ status: "idle" }, validForm());
+    expect(emailsSend).toHaveBeenCalledTimes(1);
+  });
+
   it("reports an error when the request itself fails", async () => {
     emailsSend.mockRejectedValue(new Error("network down"));
     const result = await submitContactForm({ status: "idle" }, validForm());

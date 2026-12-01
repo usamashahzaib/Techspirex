@@ -12,6 +12,13 @@ Primary: founders and leadership teams evaluating an offshore or nearshore techn
 
 ## Positioning
 
+**Decided 1 December 2026:** the site leads with one buyer - startup founders in the US, UK, and EU who need an MVP, web app, or mobile app built. Other services stay available but support that pitch rather than competing with it.
+
+**Published pricing (owner-confirmed 1 December 2026):** MVPs from $10k; dedicated developers, designers, and QA at $15-35/hr by role and seniority. Source of truth: `content/pricing.ts`.
+
+**Client count (owner-confirmed 1 December 2026):** 70+ Techspirex clients since 2024. Source of truth: `CLIENT_COUNT_LABEL` in `content/clients.ts`. This supersedes the earlier note below about avoiding volume claims.
+
+
 Techspirex is a full-cycle, engineering-led delivery company. Web development remains a core strength, backed by design, QA, DevOps, AI and automation, marketing, ecommerce, and staff augmentation as integrated capabilities.
 
 ## Commercial goal
