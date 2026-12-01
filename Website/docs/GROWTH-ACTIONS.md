@@ -67,7 +67,7 @@ Use the same text everywhere, so search engines connect the listings to the site
 > starts with a written scope and price, and the code and accounts belong to the
 > client from day one.
 >
-> **Founded:** 2024. **Location:** Park View Society, Lahore, Pakistan.
+> **Founded:** 2024. **Location:** 126 Park View City, Lahore, Pakistan.
 > **Minimum project:** $10,000. **Hourly rate:** $15-35.
 > **Website:** https://www.techspirex.com
 

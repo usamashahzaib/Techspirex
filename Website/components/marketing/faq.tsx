@@ -19,7 +19,7 @@ const faqs = [
   {
     question: "Where is Techspirex based, and who will I actually work with?",
     answer:
-      "Techspirex works with founders and teams worldwide and is headquartered in Park View Society, Lahore, Pakistan. The people responsible for scoping, design, and engineering join the relevant project conversations directly; the delivery structure is documented before work starts.",
+      "Techspirex works with founders and teams worldwide and is headquartered in Park View City, Lahore, Pakistan. The people responsible for scoping, design, and engineering join the relevant project conversations directly; the delivery structure is documented before work starts.",
   },
   {
     question: "How much does a project cost, and how do you price?",

@@ -26,7 +26,7 @@ Nothing in the "Remove" or "Needs evidence" rows may appear on the rebuilt site 
 | Team: Musfira Shehroz - UI/UX & Motion Design | Homepage, /about | Supplied but unverified | Same as above. |
 | Contact: info@techspirex.com | /contact-us/ | Supplied but unverified | Confirm this is the live, monitored inbox to use for the rebuilt site. |
 | Contact: +44 7708 626539 / +92 371 4156567 | /contact-us/ | Supplied but unverified | Confirm both numbers are current and desired for public display. |
-| Address: Park View Society, Lahore, Pakistan | /contact-us/ | Supplied but unverified | Confirm exact address and whether a full street address should be public or a city-level location is preferred. |
+| Address: 126 Park View City, Lahore, Pakistan | /contact | Owner-confirmed 2026-12-01 | Matches the Google Business Profile. |
 | LinkedIn: linkedin.com/company/techspirex/ | /contact-us/ | Supplied but unverified | Confirm active and correctly branded. |
 | Facebook: facebook.com/techspirex | /contact-us/ | Supplied but unverified | Confirm active. |
 | Twitter/X presence | /contact-us/ | Remove | Link is incomplete/broken on current site; do not publish a placeholder social link - omit until a real, working URL is supplied. |

@@ -60,7 +60,7 @@ export const siteContact = {
   email: "info@techspirex.com",
   phoneUk: "+44 7708 626539",
   phonePk: "+92 371 4156567",
-  address: "Park View Society, Lahore, Pakistan",
+  address: "126 Park View City, Lahore, Pakistan",
 } as const;
 
 /*
