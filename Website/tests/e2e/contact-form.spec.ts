@@ -62,7 +62,7 @@ test("contact form shows a loading state while submitting", async ({ page }) => 
 
   await page.getByLabel("Project type").selectOption("Web development");
   await page.getByLabel("Name").fill("Test User");
-  await page.getByLabel("Work email").fill("test@example.com");
+  await page.getByLabel("Email", { exact: true }).fill("test@example.com");
   await page.getByLabel(/what are you trying to achieve/i).fill("A real project goal, long enough to pass validation.");
 
   await provideVerificationToken(page);
@@ -103,7 +103,7 @@ test("contact form disables the submit button while a submission is in flight", 
 
   await page.getByLabel("Project type").selectOption("Web development");
   await page.getByLabel("Name").fill("Test User");
-  await page.getByLabel("Work email").fill("test@example.com");
+  await page.getByLabel("Email", { exact: true }).fill("test@example.com");
   await page.getByLabel(/what are you trying to achieve/i).fill("A real project goal, long enough to pass validation.");
 
   await provideVerificationToken(page);
@@ -152,7 +152,7 @@ test("contact form shows a clear error when spam verification has not completed"
 
   await page.getByLabel("Project type").selectOption("Web development");
   await page.getByLabel("Name").fill("Test User");
-  await page.getByLabel("Work email").fill("test@example.com");
+  await page.getByLabel("Email", { exact: true }).fill("test@example.com");
   await page.getByLabel(/what are you trying to achieve/i).fill("A real project goal, long enough to pass validation.");
   let posted = false;
   page.on("request", (request) => {
@@ -175,7 +175,7 @@ test("contact form keeps what the visitor typed when the server rejects the brie
 
   await page.getByLabel("Project type").selectOption("Web development");
   await page.getByLabel("Name").fill("Test User");
-  await page.getByLabel("Work email").fill("test@example.com");
+  await page.getByLabel("Email", { exact: true }).fill("test@example.com");
   // Too short for the server's 20 character minimum, so the action rejects it
   // before any email is attempted. React clears uncontrolled fields after the
   // action, so this proves the typed values are put back.
@@ -185,7 +185,7 @@ test("contact form keeps what the visitor typed when the server rejects the brie
 
   await expect(page.getByText(/at least a sentence or two/i)).toBeVisible();
   await expect(page.getByLabel("Name")).toHaveValue("Test User");
-  await expect(page.getByLabel("Work email")).toHaveValue("test@example.com");
+  await expect(page.getByLabel("Email", { exact: true })).toHaveValue("test@example.com");
   await expect(page.getByLabel("Project type")).toHaveValue("Web development");
   await expect(page.getByLabel(/what are you trying to achieve/i)).toHaveValue("Too short");
 });

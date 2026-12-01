@@ -1,7 +1,9 @@
-import { routes } from "@/lib/routes";
+import { routes, bookCall } from "@/lib/routes";
 import { PillCta } from "@/components/ui/pill-cta";
 import { HeroStarfield } from "@/components/marketing/hero-starfield";
 import { HeroProofSystem } from "@/components/marketing/hero-proof-system";
+import { clients, CLIENT_COUNT_LABEL } from "@/content/clients";
+import { PRICING } from "@/content/pricing";
 
 export function Hero() {
   return (
@@ -16,31 +18,31 @@ export function Hero() {
         <div className="max-w-6xl">
           <p className="reveal inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-cyan-pale">
             <span className="signal-pulse size-2 rounded-full bg-brand-cyan" aria-hidden="true" />
-            Engineering-led delivery - Lahore to the world
+            Startup product team - Lahore, Pakistan
           </p>
-          <h1 className="reveal reveal-delay-1 mt-9 max-w-6xl text-[clamp(3.6rem,7vw,7.8rem)] font-black leading-[0.84] tracking-[-0.08em] [text-wrap:balance]">
-            We ship what works. <span className="text-brand-cyan-pale">We prove it.</span>
+          <h1 className="reveal reveal-delay-1 mt-9 max-w-6xl text-[clamp(3.2rem,6vw,6.6rem)] font-black leading-[0.84] tracking-[-0.08em] [text-wrap:balance]">
+            MVPs and apps for startups <span className="text-brand-cyan-pale">that need to ship.</span>
           </h1>
           <p className="reveal reveal-delay-2 mt-9 max-w-[57ch] text-base font-medium leading-[1.7] tracking-[0.01em] text-[#e3dced] sm:text-lg">
-            One accountable team takes the work from product decisions to tested software and an owned handoff. Bring one constraint or the whole build.
+            We design and build web and mobile products for founders in the US, UK, and EU, from the first version to launch and beyond. {CLIENT_COUNT_LABEL} clients since 2024. MVPs from {PRICING.mvpFrom}.
           </p>
           <div className="reveal reveal-delay-3 mt-10 flex flex-col gap-3 sm:flex-row">
-            <PillCta href={`${routes.contact}?path=call`} tone="cream">
+            <PillCta href={bookCall.href} external={bookCall.external} tone="cream">
               Book a discovery call
             </PillCta>
             <PillCta href={`${routes.contact}?path=brief`} tone="outline-dark">
               Send a project brief
             </PillCta>
           </div>
-          <p className="reveal reveal-delay-4 mt-9 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c6bdd8]">Global delivery - US / UK / EU overlap</p>
+          <p className="reveal reveal-delay-4 mt-9 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c6bdd8]">Reply within one business day - Working hours overlap with US, UK, and EU teams</p>
         </div>
         <div className="hidden lg:block">
           <HeroProofSystem />
         </div>
         <div className="reveal reveal-delay-4 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:hidden">
-          {[["01", "Scope mapped"], ["02", "Build visible"], ["03", "Handoff owned"]].map(([number, label]) => (
+          {[[CLIENT_COUNT_LABEL, "Clients since 2024"], [PRICING.mvpFrom, "MVPs from"], [String(clients.length), "Products on our work page"]].map(([number, label]) => (
             <div key={number} className="bg-brand-ink/80 px-3 py-4">
-              <span className="block font-mono text-[9px] text-brand-cyan">{number}</span>
+              <span className="block font-heading text-lg font-black text-brand-cyan-pale">{number}</span>
               <span className="mt-1 block text-xs font-bold text-brand-cream">{label}</span>
             </div>
           ))}

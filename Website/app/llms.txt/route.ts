@@ -1,4 +1,5 @@
-import { clientsBySector, TEAM_CLIENT_COUNT_LABEL } from "@/content/clients";
+import { clientsBySector, CLIENT_COUNT_LABEL } from "@/content/clients";
+import { PRICING } from "@/content/pricing";
 import { allServices } from "@/content/services";
 import { getAllCaseStudies } from "@/lib/content/case-studies";
 import { getAllInsights } from "@/lib/content/insights";
@@ -15,7 +16,7 @@ export function GET() {
   const body = [
     "# Techspirex",
     "",
-    "> Techspirex is a software development company in Lahore, Pakistan. It builds web products, mobile apps, SaaS, AI automation, cloud infrastructure and ecommerce for clients in the US, UK and EU, and supplies dedicated developers and teams.",
+    "> Techspirex is a software team in Lahore, Pakistan, founded in 2024. It builds MVPs, web apps and mobile apps for startups in the US, UK and EU, and also supplies AI automation, cloud, ecommerce and dedicated developers.",
     "",
     `- Website: ${SITE_URL}`,
     `- Email: ${siteContact.email}`,
@@ -23,7 +24,7 @@ export function GET() {
     `- Phone (Pakistan): ${siteContact.phonePk}`,
     `- Location: ${siteContact.address}`,
     `- Contact page: ${SITE_URL}${routes.contact}`,
-    "- Pricing: not published. Monthly capacity, duration and notice are agreed before work starts.",
+    `- Pricing: MVPs from ${PRICING.mvpFrom}; dedicated developers, designers and QA ${PRICING.hourlyRange} by role and seniority. Every project gets a written scope and price before signing.`,
     "",
     "## Services",
     "",
@@ -39,7 +40,7 @@ export function GET() {
       : []),
     "## Clients and products",
     "",
-    `The Techspirex team has worked with ${TEAM_CLIENT_COUNT_LABEL} clients. Selected products by sector:`,
+    `Techspirex has worked with ${CLIENT_COUNT_LABEL} clients since 2024. Selected products by sector:`,
     "",
     ...clientsBySector().flatMap((sector) => [
       `### ${sector.label}`,

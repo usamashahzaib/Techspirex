@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { CaretDown } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
-import { routes, serviceNavItems, primaryNavItems } from "@/lib/routes";
+import { routes, serviceNavItems, primaryNavItems, bookCall } from "@/lib/routes";
 import { PillCta } from "@/components/ui/pill-cta";
 
 function NavLink({ href, label }: { href: string; label: string }) {
@@ -237,7 +237,7 @@ export function SiteHeader() {
           >
             Send a brief
           </Link>
-          <PillCta href={`${routes.contact}?path=call`} tone="violet" className="scale-[0.92]">
+          <PillCta href={bookCall.href} external={bookCall.external} tone="violet" className="scale-[0.92]">
             Book a call
           </PillCta>
         </div>
@@ -294,7 +294,7 @@ export function SiteHeader() {
           ))}
 
           <div className="mt-8 flex flex-col gap-3">
-            <PillCta href={`${routes.contact}?path=call`} tone="cyan" className="w-full justify-between">
+            <PillCta href={bookCall.href} external={bookCall.external} tone="cyan" className="w-full justify-between">
               Book a discovery call
             </PillCta>
             <PillCta href={`${routes.contact}?path=brief`} tone="outline-dark" className="w-full justify-between">

@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState, cloneElement, type FormEve
 import { useFormStatus } from "react-dom";
 import { submitContactForm, type ContactState } from "./actions";
 import { projectTypes } from "@/lib/validation/contact";
+import { budgetBands } from "@/content/pricing";
 import { TurnstileWidget, hasTurnstileToken, resetTurnstile } from "@/components/forms/turnstile-widget";
 import { trackEvent } from "@/lib/analytics/events";
 import { CheckCircle, WarningCircle } from "@phosphor-icons/react/dist/ssr";
@@ -72,7 +73,11 @@ export function ContactForm() {
   }, [state]);
 
   useEffect(() => {
-    if (state.status === "success") trackEvent("contact_form_submit");
+    if (state.status === "success") {
+      trackEvent("contact_form_submit");
+      // GA4's recommended lead event, so it can be marked as a key event without renaming the old one.
+      trackEvent("generate_lead", { form: "contact" });
+    }
     // Move focus to the result so keyboard/screen-reader users are told the
     // outcome instead of being left silently on the (now-replaced) form.
     if (state.status === "success" || state.status === "error") {
@@ -93,7 +98,7 @@ export function ContactForm() {
           <p className="font-heading text-lg font-semibold">Brief received.</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Our engineering team reviews new inquiries and replies within one business day.
-            We&apos;ll reply from info@techspirex.com to schedule a discovery call.
+            A confirmation is on its way to your inbox, and we&apos;ll reply from info@techspirex.com to schedule a discovery call.
           </p>
         </div>
       </div>
@@ -146,7 +151,7 @@ export function ContactForm() {
         <Field label="Name" name="name" error={errors?.name}>
           <input id="name" name="name" type="text" required autoComplete="name" defaultValue={kept?.name} className={inputClass} />
         </Field>
-        <Field label="Work email" name="email" error={errors?.email}>
+        <Field label="Email" name="email" error={errors?.email}>
           <input id="email" name="email" type="email" required autoComplete="email" defaultValue={kept?.email} className={inputClass} />
         </Field>
       </div>
@@ -161,7 +166,14 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Budget (optional)" name="budget" error={errors?.budget}>
-          <input id="budget" name="budget" type="text" placeholder="e.g. $10k-25k" defaultValue={kept?.budget} className={inputClass} />
+          <select key={kept?.budget ?? "unset"} id="budget" name="budget" defaultValue={kept?.budget ?? ""} className={inputClass}>
+            <option value="">Select a range</option>
+            {budgetBands.map((band) => (
+              <option key={band} value={band}>
+                {band}
+              </option>
+            ))}
+          </select>
         </Field>
         <Field label="Timeline (optional)" name="timeline" error={errors?.timeline}>
           <input id="timeline" name="timeline" type="text" placeholder="e.g. Q4 2026" defaultValue={kept?.timeline} className={inputClass} />

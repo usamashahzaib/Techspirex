@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Techspirex - Product & web engineering studio";
+export const alt = "Techspirex - MVP and app development for startups";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -71,7 +71,7 @@ export default function OpengraphImage() {
               color: "#82eaff",
             }}
           >
-            Product engineering studio · Worldwide
+            Startup product team · Lahore, Pakistan
           </div>
           <div
             style={{
@@ -83,7 +83,7 @@ export default function OpengraphImage() {
               maxWidth: "1000px",
             }}
           >
-            We build the web systems behind your next stage of growth.
+            MVPs and apps for startups that need to ship.
           </div>
         </div>
 

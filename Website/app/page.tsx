@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Proof } from "@/components/marketing/proof";
 import { WorkShowcase } from "@/components/marketing/work-showcase";
 import { ClientTestimonials } from "@/components/marketing/client-testimonials";
-import { TeamShapeGuide } from "@/components/marketing/team-shape-guide";
+import { Pricing } from "@/components/marketing/pricing";
 import { Capabilities } from "@/components/marketing/capabilities";
 import { Faq } from "@/components/marketing/faq";
 import { FinalCta } from "@/components/marketing/final-cta";
@@ -18,7 +18,7 @@ export default function Home() {
       <Hero />
       <WorkShowcase />
       <ClientTestimonials />
-      <TeamShapeGuide />
+      <Pricing />
       <Proof />
       <Capabilities />
       <Faq />

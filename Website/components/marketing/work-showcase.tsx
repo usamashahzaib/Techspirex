@@ -3,8 +3,11 @@ import { BrandNodeField } from "@/components/marketing/brand-backdrops";
 import { ClientMark } from "@/components/marketing/client-mark";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PillCta } from "@/components/ui/pill-cta";
-import { clients, clientSectors, TEAM_CLIENT_COUNT_LABEL } from "@/content/clients";
+import { clients, clientSectors, CLIENT_COUNT_LABEL } from "@/content/clients";
 import { routes } from "@/lib/routes";
+
+/* The homepage shows only products with a real logo. Monogram tiles read as placeholders at a glance; the work page lists every product with its scope. */
+const featured = clients.filter((client) => client.logo);
 
 export function WorkShowcase() {
   return (
@@ -17,17 +20,17 @@ export function WorkShowcase() {
               Selected work
             </Eyebrow>
             <h2 className="mt-5 max-w-[12ch] font-heading text-4xl font-extrabold leading-[0.95] tracking-[-0.05em] sm:text-6xl">
-              Products our team has worked on.
+              Products we have built.
             </h2>
           </div>
           <p className="max-w-xl text-lg leading-relaxed text-brand-lilac-mist lg:pt-7">
-            Our team has worked with {TEAM_CLIENT_COUNT_LABEL} clients on mobile apps, marketplaces, SaaS platforms, and AI products. These are some of them.
+            Techspirex has worked with {CLIENT_COUNT_LABEL} clients since 2024 on mobile apps, marketplaces, SaaS platforms, and AI products. Here are some of them; the work page has {clients.length} products with what we built for each.
           </p>
         </div>
 
         <ul className="reveal-scroll-stagger mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-          {clients.map((client) => (
-            <li key={client.slug} className="bg-brand-violet-deep sm:last:col-span-2">
+          {featured.map((client) => (
+            <li key={client.slug} className="bg-brand-violet-deep">
               <Link href={`${routes.work}#${client.slug}`} className="flex h-full items-center gap-4 p-4 transition-colors duration-300 hover:bg-white/[0.06]">
                 <ClientMark client={client} />
                 <span>
@@ -41,7 +44,7 @@ export function WorkShowcase() {
 
         <div className="mt-8 flex justify-start">
           <PillCta href={routes.work} tone="cyan" className="shrink-0">
-            See the work by sector
+            See all {clients.length} products
           </PillCta>
         </div>
       </div>

@@ -41,3 +41,12 @@ Nothing in the "Remove" or "Needs evidence" rows may appear on the rebuilt site 
 4. Confirmed, current tech stack actually used in delivery today.
 5. Confirmed contact details (email, phone numbers, address precision, social links).
 6. Team member consent, real bios, and whether more/fewer than four people should be listed.
+
+## Owner decisions, 1 December 2026
+
+| Claim | Where it appears | Status | Source of truth |
+| --- | --- | --- | --- |
+| 70+ Techspirex clients since 2024 | Hero, work, about, FAQ, metadata, llms.txt | Owner-confirmed as Techspirex's own clients | `CLIENT_COUNT_LABEL` in `content/clients.ts` |
+| MVPs from $10k; developers $15-35/hr | Hero, pricing section, FAQ, services, metadata, llms.txt, insights | Owner-confirmed | `content/pricing.ts` |
+| Tayyab Ahmad and Moeez Ahmad, Software Engineers | About page | Owner-confirmed as team members; ask each to approve their description | `content/team.ts` |
+| Three buyer insights credited to Azeem Ahmad | /insights | Drafted for him; he must review before deploy | `content/insights/*.mdx` |

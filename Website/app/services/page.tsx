@@ -5,10 +5,13 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { BrandNodeField } from "@/components/marketing/brand-backdrops";
 import { allServices } from "@/content/services";
 import { faqSchema, serviceCatalogSchema } from "@/lib/seo/schema";
-import { routes } from "@/lib/routes";
+import { routes, bookCall } from "@/lib/routes";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PillCta } from "@/components/ui/pill-cta";
+import { TeamShapeGuide } from "@/components/marketing/team-shape-guide";
+import { Pricing } from "@/components/marketing/pricing";
+import { PRICING } from "@/content/pricing";
 
 export const metadata: Metadata = {
   title: "Software development services and dedicated teams",
@@ -64,11 +67,11 @@ export default function ServicesPage() {
           <div>
             <Eyebrow size="sm" tone="cyan-bright">Software services</Eyebrow>
             <h1 className="mt-6 max-w-[11ch] text-[clamp(4rem,7.5vw,8rem)] font-black leading-[0.84] tracking-[-0.075em]">
-              One system. Every discipline it needs.
+              Everything it takes to ship your product.
             </h1>
           </div>
           <div>
-            <p className="max-w-xl text-xl font-medium leading-relaxed text-brand-lilac-pale">Use one specialist, a stable pod, or a complete project team. The shape follows the constraint.</p>
+            <p className="max-w-xl text-xl font-medium leading-relaxed text-brand-lilac-pale">A full team for your MVP or app, or one specialist to fill a gap in yours. MVPs from {PRICING.mvpFrom}, developers {PRICING.hourlyRange}.</p>
             <ol className="mt-9 grid grid-cols-5 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
               {lifecycle.map(([number, title]) => <li key={number} className="bg-brand-ink/80 px-2 py-4"><span className="block font-mono text-[8px] text-brand-cyan">{number}</span><span className="mt-2 block text-[10px] font-bold leading-tight text-brand-lilac-pale">{title}</span></li>)}
             </ol>
@@ -148,6 +151,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <TeamShapeGuide />
+      <Pricing />
+
       <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <Eyebrow size="sm">Common questions</Eyebrow>
@@ -162,7 +168,7 @@ export default function ServicesPage() {
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <PillCta href={`${routes.contact}?path=brief`} tone="violet">Send a project brief</PillCta>
-            <PillCta href={`${routes.contact}?path=call`} tone="outline-light">Book a discovery call</PillCta>
+            <PillCta href={bookCall.href} external={bookCall.external} tone="outline-light">Book a discovery call</PillCta>
           </div>
         </div>
       </section>

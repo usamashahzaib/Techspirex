@@ -189,8 +189,8 @@ export const clients: Client[] = [
   },
 ];
 
-/** Owner-supplied count across the team's careers, not a Techspirex-only figure. */
-export const TEAM_CLIENT_COUNT_LABEL = "70+";
+/** Owner-confirmed count of Techspirex clients since 2024 (confirmed 1 December 2026). */
+export const CLIENT_COUNT_LABEL = "70+";
 
 export function clientsBySector() {
   return clientSectors.map((sector) => ({

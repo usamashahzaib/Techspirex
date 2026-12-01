@@ -7,7 +7,7 @@ import { ClientPortfolio } from "@/components/marketing/client-portfolio";
 import { ClientTestimonials } from "@/components/marketing/client-testimonials";
 import { FinalCta } from "@/components/marketing/final-cta";
 import { JsonLd } from "@/components/seo/json-ld";
-import { clients, clientSectors, TEAM_CLIENT_COUNT_LABEL } from "@/content/clients";
+import { clients, clientSectors, CLIENT_COUNT_LABEL } from "@/content/clients";
 import { getAllCaseStudies } from "@/lib/content/case-studies";
 import { routes } from "@/lib/routes";
 import { portfolioSchema } from "@/lib/seo/schema";
@@ -35,12 +35,12 @@ export default function WorkPage() {
         <div className="relative mx-auto grid max-w-[1440px] gap-14 px-4 py-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:px-8 lg:py-28">
           <div>
             <Eyebrow size="sm" tone="cyan" weight="normal">Selected work</Eyebrow>
-            <h1 className="mt-6 max-w-[12ch] text-[clamp(3rem,6.5vw,6.5rem)] font-black leading-[0.9] tracking-[-0.065em]">Products our team has worked on.</h1>
+            <h1 className="mt-6 max-w-[12ch] text-[clamp(3rem,6.5vw,6.5rem)] font-black leading-[0.9] tracking-[-0.065em]">Products we have built.</h1>
           </div>
           <div className="lg:pb-3">
-            <p className="max-w-xl text-xl font-medium leading-relaxed text-brand-lilac-pale text-pretty">Our team has worked with {TEAM_CLIENT_COUNT_LABEL} clients. These are some of the products, grouped by sector.</p>
+            <p className="max-w-xl text-xl font-medium leading-relaxed text-brand-lilac-pale text-pretty">Techspirex has worked with {CLIENT_COUNT_LABEL} clients since 2024. These are some of the products we built, grouped by sector, with what each one includes.</p>
             <dl className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
-              {[[TEAM_CLIENT_COUNT_LABEL, "Clients across our team"], [String(clients.length), "Products listed here"], [String(clientSectors.length), "Sectors"]].map(([value, label]) => (
+              {[[CLIENT_COUNT_LABEL, "Clients since 2024"], [String(clients.length), "Products listed here"], [String(clientSectors.length), "Sectors"]].map(([value, label]) => (
                 <div key={label} className="flex flex-col-reverse justify-end bg-brand-ink/80 px-4 py-5"><dt className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-brand-lilac">{label}</dt><dd className="text-3xl font-black text-brand-cyan-pale">{value}</dd></div>
               ))}
             </dl>
